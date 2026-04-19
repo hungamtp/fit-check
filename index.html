@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FitCheck — Build your 3D avatar and find your perfect clothing size. Embed in any clothing store." />
+  <title>FitCheck — Virtual Size Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav" id="main-nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo" id="nav-logo">
+        <span class="nav__logo-icon">✦</span>
+        FitCheck
+      </a>
+      <div class="nav__links">
+        <a href="#how-it-works" class="nav__link">How it works</a>
+        <a href="#embed" class="nav__link">For Stores</a>
+        <button class="btn btn--primary btn--sm" id="nav-try-btn" onclick="startApp()">Try It Free</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== LANDING ===== -->
+  <section class="landing" id="landing">
+
+    <!-- Hero -->
+    <div class="hero" id="hero">
+      <div class="hero__bg">
+        <div class="hero__orb hero__orb--1"></div>
+        <div class="hero__orb hero__orb--2"></div>
+        <div class="hero__orb hero__orb--3"></div>
+        <div class="hero__grid"></div>
+      </div>
+      <div class="hero__content">
+        <div class="hero__badge">✦ Smart Fit Technology</div>
+        <h1 class="hero__title">Know Your <span class="hero__title--accent">Perfect Fit</span><br/>Before You Buy</h1>
+        <p class="hero__sub">Build your personal 3D avatar in 60 seconds. Try on any garment virtually and get a precise size recommendation — no guesswork, no returns.</p>
+        <div class="hero__cta">
+          <button class="btn btn--primary btn--lg" id="hero-cta-btn" onclick="startApp()">
+            <span class="btn__icon">🧍</span> Build My Avatar
+          </button>
+          <a href="#how-it-works" class="btn btn--ghost btn--lg">See How It Works</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat"><span class="hero__stat-num">60s</span><span class="hero__stat-label">to build your avatar</span></div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat"><span class="hero__stat-num">9</span><span class="hero__stat-label">body measurements</span></div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat"><span class="hero__stat-num">∞</span><span class="hero__stat-label">garments to try on</span></div>
+        </div>
+      </div>
+      <div class="hero__visual" id="hero-visual">
+        <div class="hero__canvas-wrap">
+          <canvas id="hero-canvas"></canvas>
+          <div class="hero__canvas-labels">
+            <div class="hero__label hero__label--chest">Chest 90cm ✓</div>
+            <div class="hero__label hero__label--waist">Waist 72cm ✓</div>
+            <div class="hero__label hero__label--hips">Hips 96cm ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How It Works -->
+    <section class="how" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">The Process</div>
+          <h2 class="section-title">Four steps to your perfect fit</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card" data-step="1">
+            <div class="step-card__num">01</div>
+            <div class="step-card__icon">📏</div>
+            <h3 class="step-card__title">Enter Measurements</h3>
+            <p class="step-card__desc">Input your height, chest, waist, hips and a few more key measurements. Takes under a minute.</p>
+          </div>
+          <div class="step-card" data-step="2">
+            <div class="step-card__num">02</div>
+            <div class="step-card__icon">🧍</div>
+            <h3 class="step-card__title">See Your 3D Avatar</h3>
+            <p class="step-card__desc">A 3D figure shaped to your exact proportions is rendered in real-time. Rotate, inspect, adjust.</p>
+          </div>
+          <div class="step-card" data-step="3">
+            <div class="step-card__num">03</div>
+            <div class="step-card__icon">👕</div>
+            <h3 class="step-card__title">Input Garment Data</h3>
+            <p class="step-card__desc">Paste the size chart from any clothing store, or merchants can pre-load it via our embed API.</p>
+          </div>
+          <div class="step-card" data-step="4">
+            <div class="step-card__num">04</div>
+            <div class="step-card__icon">✅</div>
+            <h3 class="step-card__title">Get Your Size</h3>
+            <p class="step-card__desc">Our fit engine computes your best size with confidence score and highlights which zones fit where.</p>
+          </div>
+        </div>
+        <div class="how__cta">
+          <button class="btn btn--primary btn--lg" onclick="startApp()">Start Now — It's Free</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Embed Section -->
+    <section class="embed-section" id="embed">
+      <div class="container">
+        <div class="embed-section__inner">
+          <div class="embed-section__text">
+            <div class="section-badge">For Store Owners</div>
+            <h2 class="section-title">Embed on any product page</h2>
+            <p class="embed-section__desc">Add FitCheck to your store in minutes. Customers get accurate size recommendations, you get fewer returns.</p>
+            <ul class="embed-section__features">
+              <li>✦ One-line script tag or iframe embed</li>
+              <li>✦ Pass your size chart via JSON</li>
+              <li>✦ Receive size selection via postMessage</li>
+              <li>✦ Works on Shopify, WooCommerce, any platform</li>
+            </ul>
+          </div>
+          <div class="embed-section__code">
+            <div class="code-block">
+              <div class="code-block__header">
+                <span class="code-block__dot code-block__dot--red"></span>
+                <span class="code-block__dot code-block__dot--yellow"></span>
+                <span class="code-block__dot code-block__dot--green"></span>
+                <span class="code-block__lang">HTML</span>
+              </div>
+              <pre class="code-block__body"><code><span class="code-comment">&lt;!-- Add to your product page --&gt;</span>
+<span class="code-tag">&lt;iframe</span>
+  <span class="code-attr">src</span>=<span class="code-str">"fitcheck/index.html?embed=true"</span>
+  <span class="code-attr">id</span>=<span class="code-str">"fitcheck-frame"</span>
+  <span class="code-attr">width</span>=<span class="code-str">"420"</span> <span class="code-attr">height</span>=<span class="code-str">"680"</span>
+<span class="code-tag">&gt;&lt;/iframe&gt;</span>
+
+<span class="code-tag">&lt;script&gt;</span>
+  <span class="code-kw">const</span> frame = document.getElementById(<span class="code-str">'fitcheck-frame'</span>);
+  frame.contentWindow.postMessage({
+    type: <span class="code-str">'FITCHECK_GARMENT'</span>,
+    garment: { <span class="code-comment">/* your size chart */</span> }
+  }, <span class="code-str">'*'</span>);
+<span class="code-tag">&lt;/script&gt;</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </section><!-- /landing -->
+
+  <!-- ===== APP SHELL ===== -->
+  <div class="app-shell" id="app-shell" style="display:none;">
+
+    <!-- App Header -->
+    <header class="app-header">
+      <button class="app-header__back" id="app-back-btn" onclick="goHome()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </button>
+      <div class="app-header__logo">✦ FitCheck</div>
+      <div class="app-header__saved" id="saved-indicator" style="display:none;">
+        <span class="pulse-dot"></span> Profile saved
+      </div>
+    </header>
+
+    <!-- Step Progress -->
+    <div class="step-progress" id="step-progress">
+      <div class="step-progress__track">
+        <div class="step-progress__fill" id="progress-fill"></div>
+      </div>
+      <div class="step-progress__steps">
+        <div class="step-pill active" id="step-pill-1" onclick="goToStep(1)">
+          <span class="step-pill__num">1</span>
+          <span class="step-pill__label">Measurements</span>
+        </div>
+        <div class="step-pill" id="step-pill-2" onclick="goToStep(2)">
+          <span class="step-pill__num">2</span>
+          <span class="step-pill__label">Avatar</span>
+        </div>
+        <div class="step-pill" id="step-pill-3" onclick="goToStep(3)">
+          <span class="step-pill__num">3</span>
+          <span class="step-pill__label">Garment</span>
+        </div>
+        <div class="step-pill" id="step-pill-4" onclick="goToStep(4)">
+          <span class="step-pill__num">4</span>
+          <span class="step-pill__label">Results</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step Views -->
+    <div class="step-views" id="step-views">
+
+      <!-- STEP 1: Measurements -->
+      <div class="step-view active" id="step-view-1">
+        <div class="step-view__inner">
+          <div class="step-view__header">
+            <h2 class="step-view__title">Your Measurements</h2>
+            <p class="step-view__sub">We'll use these to build your personal 3D avatar. All data stays on your device.</p>
+          </div>
+          <div class="measurement-form" id="measurement-form">
+
+            <!-- Gender / Body Type -->
+            <div class="form-section">
+              <h3 class="form-section__title">Body Profile</h3>
+              <div class="form-row form-row--grid">
+                <div class="form-group">
+                  <label class="form-label">Gender Preference</label>
+                  <div class="toggle-group" id="gender-toggle">
+                    <button class="toggle-btn active" data-value="female" onclick="setGender(this)">Female</button>
+                    <button class="toggle-btn" data-value="male" onclick="setGender(this)">Male</button>
+                    <button class="toggle-btn" data-value="neutral" onclick="setGender(this)">Neutral</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Body Type</label>
+                  <div class="toggle-group" id="bodytype-toggle">
+                    <button class="toggle-btn active" data-value="slim" onclick="setBodyType(this)">Slim</button>
+                    <button class="toggle-btn" data-value="average" onclick="setBodyType(this)">Average</button>
+                    <button class="toggle-btn" data-value="athletic" onclick="setBodyType(this)">Athletic</button>
+                    <button class="toggle-btn" data-value="curvy" onclick="setBodyType(this)">Curvy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Core measurements -->
+            <div class="form-section">
+              <h3 class="form-section__title">Core Measurements <span class="form-section__required">* Required</span></h3>
+              <div class="measure-grid">
+                <div class="measure-item" data-field="height">
+                  <div class="measure-item__icon">📏</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-height">Height <span class="required-star">*</span></label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-height" class="measure-input" placeholder="165" min="140" max="220" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                  <div class="measure-item__hint" id="hint-height"></div>
+                </div>
+                <div class="measure-item" data-field="chest">
+                  <div class="measure-item__icon">🫁</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-chest">Chest / Bust <span class="required-star">*</span></label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-chest" class="measure-input" placeholder="90" min="60" max="160" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="measure-item" data-field="waist">
+                  <div class="measure-item__icon">⭕</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-waist">Waist <span class="required-star">*</span></label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-waist" class="measure-input" placeholder="72" min="50" max="140" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="measure-item" data-field="hips">
+                  <div class="measure-item__icon">🍑</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-hips">Hips <span class="required-star">*</span></label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-hips" class="measure-input" placeholder="96" min="60" max="160" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail measurements -->
+            <div class="form-section">
+              <h3 class="form-section__title">Detail Measurements <span class="form-section__optional">Optional — improves accuracy</span></h3>
+              <div class="measure-grid">
+                <div class="measure-item" data-field="shoulder">
+                  <div class="measure-item__icon">🦴</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-shoulder">Shoulder Width</label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-shoulder" class="measure-input" placeholder="40" min="30" max="60" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="measure-item" data-field="inseam">
+                  <div class="measure-item__icon">🦵</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-inseam">Inseam / Leg Length</label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-inseam" class="measure-input" placeholder="78" min="50" max="110" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="measure-item" data-field="arm">
+                  <div class="measure-item__icon">💪</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-arm">Arm Length</label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-arm" class="measure-input" placeholder="58" min="40" max="80" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="measure-item" data-field="neck">
+                  <div class="measure-item__icon">🎀</div>
+                  <div class="measure-item__body">
+                    <label class="form-label" for="input-neck">Neck Circumference</label>
+                    <div class="measure-input-wrap">
+                      <input type="number" id="input-neck" class="measure-input" placeholder="36" min="25" max="55" oninput="onMeasureChange()" />
+                      <span class="measure-unit">cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <div class="form-complete-bar" id="form-complete-bar">
+                <div class="form-complete-bar__fill" id="form-complete-fill"></div>
+              </div>
+              <p class="form-complete-label" id="form-complete-label">Fill in Height, Chest, Waist and Hips to continue</p>
+              <button class="btn btn--primary btn--lg btn--full" id="step1-next-btn" onclick="goToStep(2)" disabled>
+                Build My Avatar →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: 3D Avatar -->
+      <div class="step-view" id="step-view-2">
+        <div class="step-view__inner step-view__inner--avatar">
+          <div class="avatar-panel">
+            <div class="avatar-panel__header">
+              <h2 class="step-view__title">Your 3D Avatar</h2>
+              <p class="step-view__sub">Drag to rotate · Scroll to zoom</p>
+            </div>
+            <div class="avatar-canvas-wrap" id="avatar-canvas-wrap">
+              <canvas id="avatar-canvas"></canvas>
+              <div class="avatar-overlay-labels" id="avatar-labels"></div>
+              <div class="avatar-controls">
+                <button class="avatar-ctrl-btn" id="btn-front" onclick="avatarSetView('front')" title="Front view">⬜ Front</button>
+                <button class="avatar-ctrl-btn" id="btn-side" onclick="avatarSetView('side')" title="Side view">◻ Side</button>
+                <button class="avatar-ctrl-btn" id="btn-rotate" onclick="avatarToggleRotate()" title="Auto rotate">↻ Spin</button>
+              </div>
+            </div>
+            <div class="avatar-measure-chips" id="avatar-chips"></div>
+          </div>
+          <div class="avatar-sidebar">
+            <div class="avatar-sidebar__section">
+              <h3 class="avatar-sidebar__title">Fine-tune</h3>
+              <p class="avatar-sidebar__sub">Adjust to better match your shape</p>
+              <div class="finetune-sliders" id="finetune-sliders">
+                <div class="slider-row">
+                  <label class="slider-label">Upper body weight</label>
+                  <input type="range" class="finetune-slider" id="slider-upper" min="-1" max="1" step="0.05" value="0" oninput="onFinetuneChange()" />
+                  <div class="slider-ends"><span>Lean</span><span>Full</span></div>
+                </div>
+                <div class="slider-row">
+                  <label class="slider-label">Lower body weight</label>
+                  <input type="range" class="finetune-slider" id="slider-lower" min="-1" max="1" step="0.05" value="0" oninput="onFinetuneChange()" />
+                  <div class="slider-ends"><span>Lean</span><span>Full</span></div>
+                </div>
+                <div class="slider-row">
+                  <label class="slider-label">Shoulder breadth</label>
+                  <input type="range" class="finetune-slider" id="slider-shoulder-ft" min="-1" max="1" step="0.05" value="0" oninput="onFinetuneChange()" />
+                  <div class="slider-ends"><span>Narrow</span><span>Wide</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="avatar-sidebar__measurements">
+              <h3 class="avatar-sidebar__title">Your measurements</h3>
+              <div class="measurements-summary" id="measurements-summary"></div>
+            </div>
+            <button class="btn btn--primary btn--lg btn--full" onclick="goToStep(3)">
+              Try On a Garment →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Garment Input -->
+      <div class="step-view" id="step-view-3">
+        <div class="step-view__inner">
+          <div class="step-view__header">
+            <h2 class="step-view__title">Garment Details</h2>
+            <p class="step-view__sub">Enter the size chart from the clothing store. Only the sizes and their measurements are needed.</p>
+          </div>
+          <div class="garment-form" id="garment-form">
+            <div class="form-section">
+              <h3 class="form-section__title">Garment Info</h3>
+              <div class="form-row form-row--grid">
+                <div class="form-group">
+                  <label class="form-label" for="garment-name">Garment Name</label>
+                  <input type="text" id="garment-name" class="form-input" placeholder="e.g. Classic Linen Shirt" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Garment Type</label>
+                  <div class="toggle-group" id="garment-type-toggle">
+                    <button class="toggle-btn active" data-value="top" onclick="setGarmentType(this)">Top</button>
+                    <button class="toggle-btn" data-value="bottom" onclick="setGarmentType(this)">Bottom</button>
+                    <button class="toggle-btn" data-value="dress" onclick="setGarmentType(this)">Dress</button>
+                    <button class="toggle-btn" data-value="outerwear" onclick="setGarmentType(this)">Outerwear</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Fabric Stretch</label>
+                  <div class="toggle-group" id="stretch-toggle">
+                    <button class="toggle-btn active" data-value="low" onclick="setStretch(this)">None</button>
+                    <button class="toggle-btn" data-value="medium" onclick="setStretch(this)">Some</button>
+                    <button class="toggle-btn" data-value="high" onclick="setStretch(this)">Stretchy</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Fit Style</label>
+                  <div class="toggle-group" id="fit-style-toggle">
+                    <button class="toggle-btn" data-value="slim" onclick="setFitStyle(this)">Slim</button>
+                    <button class="toggle-btn active" data-value="regular" onclick="setFitStyle(this)">Regular</button>
+                    <button class="toggle-btn" data-value="relaxed" onclick="setFitStyle(this)">Relaxed</button>
+                    <button class="toggle-btn" data-value="oversized" onclick="setFitStyle(this)">Oversized</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <div class="form-section__header">
+                <h3 class="form-section__title">Size Chart</h3>
+                <button class="btn btn--ghost btn--sm" onclick="addSizeRow()">+ Add Size</button>
+              </div>
+              <div class="size-chart-wrap">
+                <div class="size-chart-head" id="size-chart-head"></div>
+                <div class="size-chart-body" id="size-chart-body"></div>
+              </div>
+              <p class="size-chart__hint">Fill in the measurements your brand lists on its size chart. Leave cells blank if not applicable.</p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--primary btn--lg btn--full" id="step3-next-btn" onclick="computeResults()">
+                Find My Size ✦
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4: Results -->
+      <div class="step-view" id="step-view-4">
+        <div class="step-view__inner step-view__inner--results">
+          <div class="results-avatar-panel">
+            <canvas id="results-canvas"></canvas>
+            <div class="results-fit-legend">
+              <span class="legend-item legend-item--good">✓ Good fit</span>
+              <span class="legend-item legend-item--snug">~ Snug</span>
+              <span class="legend-item legend-item--tight">✗ Tight</span>
+            </div>
+          </div>
+          <div class="results-panel" id="results-panel">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /step-views -->
+  </div><!-- /app-shell -->
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/measurements.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/size-engine.js"></script>
+  <script src="js/cloth.js"></script>
+  <script src="js/embed-bridge.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
